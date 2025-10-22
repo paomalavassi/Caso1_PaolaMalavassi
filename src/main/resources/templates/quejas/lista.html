@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Quejas - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+ 
+    <header th:replace="layout :: header"></header>
+
+
+    <main>
+        <div class="container my-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-info">
+                    <i class="bi bi-chat-left-text"></i> Lista de Quejas y Sugerencias
+                </h1>
+                <a th:href="@{/quejas}" class="btn btn-info">
+                    <i class="bi bi-plus-circle"></i> Nueva Queja/Sugerencia
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-info">
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Contacto</th>
+                            <th>Tipo</th>
+                            <th>Asunto</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="queja : ${quejas}">
+                            <td th:text="${queja.id}">1</td>
+                            <td th:text="${queja.nombreCliente}">Nombre</td>
+                            <td>
+                                <div th:text="${queja.email}">email</div>
+                                <small th:if="${queja.telefono}" class="text-muted" th:text="${queja.telefono}"></small>
+                            </td>
+                            <td>
+                                <span th:switch="${queja.tipo}">
+                                    <span th:case="QUEJA" class="badge bg-danger">Queja</span>
+                                    <span th:case="SUGERENCIA" class="badge bg-success">Sugerencia</span>
+                                    <span th:case="CONSULTA" class="badge bg-primary">Consulta</span>
+                                </span>
+                            </td>
+                            <td th:text="${queja.asunto} ?: 'Sin asunto'">Asunto</td>
+                            <td>
+                                <span th:if="${queja.tratado}" class="badge bg-success">
+                                    <i class="bi bi-check-circle"></i> Atendido
+                                </span>
+                                <span th:unless="${queja.tratado}" class="badge bg-warning">
+                                    <i class="bi bi-clock"></i> Pendiente
+                                </span>
+                            </td>
+                            <td th:text="${#temporals.format(queja.createdAt, 'dd/MM/yyyy HH:mm')}">Fecha</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(quejas)}">
+                            <td colspan="7" class="text-center text-muted py-4">
+                                <i class="bi bi-chat-square display-4 d-block mb-2"></i>
+                                No hay quejas o sugerencias registradas
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+  
+    <footer th:replace="layout :: footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
